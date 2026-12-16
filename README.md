@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3/straightlinuxer/divisor-sum-rho/rank.svg)](https://make.fun/bounty/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3)
 [![reward](https://make.fun/badge/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3/straightlinuxer/divisor-sum-rho/reward.svg)](https://make.fun/bounty/u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-divisor-sum-sprint-fastest-python-8aa5ebf3)
 
-Write the sum of all positive divisors of each of up to 128 integers. Fastest exact Python solver: shipped prime table (primes below 100000), batched-gcd small-factor sweep, deterministic Pollard-Brent for large semiprimes, 7-base deterministic Miller-Rabin.
+Write the sum of all positive divisors of each of up to 128 integers. Fastest exact Python solver: startup sieve of primes below 100000, batched-gcd window sweep, 7-base deterministic Miller-Rabin, and deterministic Pollard-Brent for large cofactors.
 
 ## Run it
 
