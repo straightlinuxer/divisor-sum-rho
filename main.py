@@ -96,6 +96,8 @@ def pollard_brent(n):
         state = (state * LCG_MUL + LCG_ADD) & MASK64
         return state
 
+    gcd_local = gcd
+
     while True:
         y = 2 + lcg() % (n - 2)
         c = 1 + lcg() % (n - 1)
@@ -114,7 +116,7 @@ def pollard_brent(n):
                     y = (y * y + c) % n
                     diff = x - y
                     q = q * (diff if diff >= 0 else -diff) % n
-                g = gcd(q, n)
+                g = gcd_local(q, n)
                 k += RHO_BATCH
             r <<= 1
         if g == n:
@@ -123,7 +125,7 @@ def pollard_brent(n):
             while g == 1:
                 y = (y * y + c) % n
                 diff = x - y
-                g = gcd(diff if diff >= 0 else -diff, n)
+                g = gcd_local(diff if diff >= 0 else -diff, n)
         if g != n:
             return g
 
@@ -147,6 +149,8 @@ def factorize(n, primes, windows, factors):
                         while m % p == 0:
                             factors[p] = factors.get(p, 0) + 1
                             m //= p
+                        if m == 1:
+                            break
                 if m == 1:
                     break
         if m == 1:
@@ -167,8 +171,16 @@ def sigma(factors):
 
 
 def main():
-    in_dir = sys.argv[1] if len(sys.argv) > 1 else "/input"
-    out_dir = sys.argv[2] if len(sys.argv) > 2 else "/output"
+    in_dir = (
+        sys.argv[1]
+        if len(sys.argv) > 1
+        else os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    )
+    out_dir = (
+        sys.argv[2]
+        if len(sys.argv) > 2
+        else os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    )
 
     entries = sorted(
         name
